@@ -21,8 +21,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
-      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+      # Only a true/false flag at job level; the key itself is exposed to one step only
+      HAS_ELEVENLABS_KEY: ${{ secrets.ELEVENLABS_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,11 +42,14 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Generate audio (only new or changed phrases)
-        if: env.ELEVENLABS_API_KEY != ''
+        if: env.HAS_ELEVENLABS_KEY == 'true'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
         run: python scripts/generate_audio.py
 
       - name: Commit generated audio
-        if: env.ELEVENLABS_API_KEY != ''
+        if: env.HAS_ELEVENLABS_KEY == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
