@@ -9,43 +9,148 @@
   },
   "categories": {
     "correct": {
-      "voice_settings": { "stability": 0.35, "style": 0.45 },
-      "texts": ["Rätt!", "Snyggt!", "Precis så!", "Helt rätt, bra jobbat!"]
+      "voice_settings": {
+        "stability": 0.35,
+        "style": 0.45
+      },
+      "texts": [
+        "Rätt!",
+        "Snyggt!",
+        "Precis så!",
+        "Helt rätt, bra jobbat!",
+        "Ja, det stämmer!",
+        "Strålande!",
+        "Klockrent!",
+        "Det satt!"
+      ]
     },
     "wrong": {
-      "voice_settings": { "stability": 0.6, "style": 0.15 },
-      "texts": ["Inte riktigt, så här blir det.", "Nästan! Kolla svaret här.", "Det blev fel den här gången, men det gör inget."]
+      "voice_settings": {
+        "stability": 0.6,
+        "style": 0.15
+      },
+      "texts": [
+        "Inte riktigt, så här blir det.",
+        "Nästan! Kolla svaret här.",
+        "Det blev fel den här gången, men det gör inget.",
+        "Bra försök! Så här ska det vara.",
+        "Oj, inte den här gången. Titta på svaret.",
+        "Misstag är hur man lär sig. Kolla rätt svar."
+      ]
     },
     "encourage": {
-      "voice_settings": { "stability": 0.3, "style": 0.55 },
-      "texts": ["Tre rätt i rad, wow!", "Du är på gång nu!", "Vilken svit, fortsätt så!"]
+      "voice_settings": {
+        "stability": 0.3,
+        "style": 0.55
+      },
+      "texts": [
+        "Tre rätt i rad, wow!",
+        "Du är på gång nu!",
+        "Vilken svit, fortsätt så!",
+        "Du är i farten nu!",
+        "Den ena rätt efter den andra!",
+        "Mattehjärnan går på högvarv!"
+      ]
     },
     "final_perfect": {
-      "voice_settings": { "stability": 0.3, "style": 0.6 },
-      "texts": ["Alla rätt! Du är en mattestjärna!", "Fullpott! Otroligt bra gjort!"]
+      "voice_settings": {
+        "stability": 0.3,
+        "style": 0.6
+      },
+      "texts": [
+        "Alla rätt! Du är en mattestjärna!",
+        "Fullpott! Otroligt bra gjort!",
+        "Varenda en rätt! Imponerande!"
+      ]
     },
     "final_good": {
-      "voice_settings": { "stability": 0.4, "style": 0.4 },
-      "texts": ["Bra jobbat! Du klarade de flesta.", "Snyggt kämpat, det går riktigt bra!"]
+      "voice_settings": {
+        "stability": 0.4,
+        "style": 0.4
+      },
+      "texts": [
+        "Bra jobbat! Du klarade de flesta.",
+        "Snyggt kämpat, det går riktigt bra!",
+        "Riktigt bra runda! Lite till, så har du alla rätt."
+      ]
     },
     "final_keep_going": {
-      "voice_settings": { "stability": 0.55, "style": 0.25 },
-      "texts": ["Bra kämpat! Ju mer du övar, desto lättare blir det.", "Varje försök gör dig bättre. Vi kör igen!"]
+      "voice_settings": {
+        "stability": 0.55,
+        "style": 0.25
+      },
+      "texts": [
+        "Bra kämpat! Ju mer du övar, desto lättare blir det.",
+        "Varje försök gör dig bättre. Vi kör igen!",
+        "Det var en klurig runda. Testa igen, du blir bättre för varje gång."
+      ]
+    },
+    "round_start": {
+      "voice_settings": {
+        "stability": 0.45,
+        "style": 0.35
+      },
+      "texts": [
+        "Nu kör vi!",
+        "Är du redo? Här kommer första frågan.",
+        "Lycka till!"
+      ]
+    },
+    "invalid_input": {
+      "voice_settings": {
+        "stability": 0.6,
+        "style": 0.1
+      },
+      "texts": [
+        "Hoppsan, svaret behöver skrivas på ett annat sätt.",
+        "Kolla hur svaret ska skrivas och försök igen."
+      ]
     },
     "manual_pepp": {
       "label": "Peppa mig 💪",
-      "voice_settings": { "stability": 0.35, "style": 0.5 },
-      "texts": ["Kom igen nu, du fixar det här!", "Jag tror på dig!", "Du är smartare än du tror!"]
+      "voice_settings": {
+        "stability": 0.35,
+        "style": 0.5
+      },
+      "texts": [
+        "Kom igen nu, du fixar det här!",
+        "Jag tror på dig!",
+        "Du är smartare än du tror!"
+      ]
     },
     "manual_hint": {
       "label": "Tips 💡",
-      "voice_settings": { "stability": 0.6, "style": 0.1 },
-      "texts": ["Ta det lugnt och räkna steg för steg.", "Du kan använda fingrarna eller rita på ett papper.", "Läs frågan en gång till, långsamt."]
+      "voice_settings": {
+        "stability": 0.6,
+        "style": 0.1
+      },
+      "texts": [
+        "Ta det lugnt och räkna steg för steg.",
+        "Du kan använda fingrarna eller rita på ett papper.",
+        "Läs frågan en gång till, långsamt."
+      ]
     },
     "manual_pause": {
       "label": "Paus ☕",
-      "voice_settings": { "stability": 0.65, "style": 0.1 },
-      "texts": ["Ta ett djupt andetag. Det är okej att ta en paus.", "Sträck på dig lite, sen kör vi igen."]
+      "voice_settings": {
+        "stability": 0.65,
+        "style": 0.1
+      },
+      "texts": [
+        "Ta ett djupt andetag. Det är okej att ta en paus.",
+        "Sträck på dig lite, sen kör vi igen."
+      ]
+    },
+    "manual_fira": {
+      "label": "Fira 🎉",
+      "voice_settings": {
+        "stability": 0.3,
+        "style": 0.6
+      },
+      "texts": [
+        "Ja! Nu firar vi!",
+        "Ge mig fem!"
+      ]
     }
   }
 }

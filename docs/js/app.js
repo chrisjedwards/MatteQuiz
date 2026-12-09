@@ -83,6 +83,7 @@ function startRound(level) {
   state.idx = 0; state.streak = 0; state.bestStreak = 0; state.startTime = Date.now();
   $("game-crumbs").textContent = `${crumbs()} · ${LEVELS[level]}`;
   show("screen-game");
+  say("round_start");
   showQuestion();
 }
 
@@ -133,6 +134,7 @@ function submit(raw) {
   if (value === null) { // not a valid attempt: tell the user, do not count it
     const hint = q.kind === "int" ? "ett heltal, t.ex. 12" : inputHints(q).placeholder;
     $("feedback").textContent = `Skriv svaret som ${hint}`;
+    say("invalid_input");
     $("feedback").className = "feedback manual";
     return;
   }
