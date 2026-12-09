@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MatteQuiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <img src="bilder/mattequiz_logo.png" alt="MatteQuiz">
+    </header>
+
+    <section id="screen-menu" class="screen">
+      <p id="menu-crumbs" class="muted crumbs"></p>
+      <h1 id="menu-title"></h1>
+      <div id="menu-list" class="grid"></div>
+      <button id="menu-back" class="link" type="button">← Tillbaka</button>
+    </section>
+
+    <section id="screen-game" class="screen" hidden>
+      <div class="topbar">
+        <span id="progress"></span>
+        <button id="quit" class="link">Avsluta</button>
+      </div>
+      <div class="bar"><div id="progress-bar"></div></div>
+      <p id="game-crumbs" class="muted crumbs"></p>
+
+      <div id="question" class="question" aria-live="polite" title="Klicka för att visa hela frågan"></div>
+      <div id="visual" class="visual" hidden></div>
+
+      <form id="answer-form" class="answer-form" autocomplete="off">
+        <input id="answer" aria-label="Ditt svar" placeholder="Svar" autocapitalize="off" spellcheck="false">
+        <span id="unit" class="unit"></span>
+        <button type="submit" class="primary">Svara</button>
+      </form>
+      <div id="choices" class="options" hidden></div>
+
+      <p id="feedback" class="feedback" aria-live="assertive"></p>
+
+      <div id="manual-buttons" class="manual-row"></div>
+    </section>
+
+    <section id="screen-stats" class="screen" hidden>
+      <h1>Resultat</h1>
+      <p id="stats-title" class="muted"></p>
+      <p id="stats-message" class="stats-message"></p>
+
+      <div class="tiles">
+        <div class="tile"><span id="stat-score"></span><small>rätt</small></div>
+        <div class="tile"><span id="stat-pct"></span><small>träffsäkerhet</small></div>
+        <div class="tile"><span id="stat-streak"></span><small>längsta svit</small></div>
+        <div class="tile"><span id="stat-time"></span><small>tid</small></div>
+      </div>
+
+      <table class="results">
+        <thead><tr><th>#</th><th>Fråga</th><th>Rätt svar</th><th>Ditt svar</th><th></th></tr></thead>
+        <tbody id="stats-rows"></tbody>
+      </table>
+
+      <div class="actions">
+        <button id="play-again" class="primary">Spela igen</button>
+        <button id="change-topic" class="secondary">Byt moment</button>
+        <button id="to-start" class="secondary">Till start</button>
+      </div>
+    </section>
+
+    <footer class="credit"> &copy; 2026 Chris J Edwards || Röst: <a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a></footer>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
