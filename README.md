@@ -7,7 +7,7 @@ A voice-coached math practice game for kids that follows the Swedish curriculum 
   <img src="docs/bilder/screenshot-mobile.jpg" alt="MatteQuiz on mobile" width="28%">
 </p>
 
-> 🔊 **[Try it live](https://chrisjedwards.github.io/mattequiz/)** to hear the voice coach. 
+> 🔊 **[Try it live](https://chrisjedwards.github.io/MatteQuiz/)** to hear the voice coach.
 
 ## What it does
 
@@ -34,23 +34,23 @@ docs/data/phrases.json ──► scripts/generate_audio.py ──► ElevenLabs 
 
 ### Design decisions
 
-| Decision | Why |
-|---|---|
-| **Pre-generate audio at build time** | All spoken content is known in advance. GitHub Pages is static, so calling the API from the browser would expose the key. Pre-generating makes playback free and instant. |
-| **Fingerprint-based caching** | Each file's hash covers text, voice, model and voice settings and is stored in `manifest.json`. Re-running the pipeline only regenerates what changed, so the free tier's credits are not wasted. |
-| **Voice settings per emotional category** | Praise uses lower stability and more style for an expressive delivery; hints and pauses use higher stability for a calm tone. |
-| **Several variants per phrase** | The player picks a random variant and never the same one twice in a row. |
+| Decision                                    | Why                                                                                                                                                                                                                |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Pre-generate audio at build time**        | All spoken content is known in advance. GitHub Pages is static, so calling the API from the browser would expose the key. Pre-generating makes playback free and instant.                                          |
+| **Fingerprint-based caching**               | Each file's hash covers text, voice, model and voice settings and is stored in `manifest.json`. Re-running the pipeline only regenerates what changed, so the free tier's credits are not wasted.                  |
+| **Voice settings per emotional category**   | Praise uses lower stability and more style for an expressive delivery; hints and pauses use higher stability for a calm tone.                                                                                      |
+| **Several variants per phrase**             | The player picks a random variant and never the same one twice in a row.                                                                                                                                           |
 | **Questions are text, reactions are voice** | Questions are generated at random, so they cannot be pre-generated without a backend. Live TTS for dynamic content would be the next step, with a small proxy API (e.g. FastAPI) that keeps the key on the server. |
-| **Curriculum registry** | Each topic is one `gen(level)` function in `docs/js/curriculum/<stage>.js` returning a small question object. The game engine knows nothing about math. |
-| **Tested generators** | `npm test` generates 100 000+ questions and checks that every correct answer is accepted, a wrong one is rejected and choices are valid. CI runs it before every deploy. |
-| **No innerHTML** | All text and figures are built with `textContent` / `createElementNS`, so user input can never become markup. |
-| **Graceful degradation** | If an audio file is missing, the phrase is still shown as text. |
+| **Curriculum registry**                     | Each topic is one `gen(level)` function in `docs/js/curriculum/<stage>.js` returning a small question object. The game engine knows nothing about math.                                                            |
+| **Tested generators**                       | `npm test` generates 100 000+ questions and checks that every correct answer is accepted, a wrong one is rejected and choices are valid. CI runs it before every deploy.                                           |
+| **No innerHTML**                            | All text and figures are built with `textContent` / `createElementNS`, so user input can never become markup.                                                                                                      |
+| **Graceful degradation**                    | If an audio file is missing, the phrase is still shown as text.                                                                                                                                                    |
 
 ## Run locally
 
 ```bash
-git clone https://github.com/chrisjedwards/mattequiz.git
-cd mattequiz
+git clone https://github.com/chrisjedwards/MatteQuiz.git
+cd MatteQuiz
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env            # add your API key and a voice ID
