@@ -2,9 +2,12 @@
 
 A voice-coached math practice game for kids that follows the Swedish curriculum (**Lgr22**), built with **ElevenLabs Text to Speech**, **Python** and **GitHub Actions**. Runs entirely on GitHub Pages: no server, no runtime API cost, no API key in the browser.
 
-**Live:** https://chrisjedwards.github.io/mattequiz/
+<p>
+  <img src="docs/bilder/screenshot-desktop.jpg" alt="MatteQuiz on desktop" width="68%">
+  <img src="docs/bilder/screenshot-mobile.jpg" alt="MatteQuiz on mobile" width="28%">
+</p>
 
-<!-- Add a GIF here: docs/demo.gif -->
+> 🔊 **[Try it live](https://chrisjedwards.github.io/mattequiz/)** to hear the voice coach. 
 
 ## What it does
 
